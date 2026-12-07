@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moe Pwint Su Aung | Web Developer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0b0b16;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    :root {
+      --primary: #a78bfa;
+      --secondary: #7c3aed;
+      --background: #0b0b16;
+      --card: #171729;
+      --text: #aaaac0;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11,11,22,.9);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 40%, #39236b55, transparent 35%),
+        var(--background);
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .hero-content .intro {
+      color: var(--primary);
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 70px);
+      line-height: 1.15;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero h2 {
+      font-size: 26px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--text);
+      max-width: 550px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: .3s;
+      border: 1px solid var(--secondary);
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 50px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .about-content {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    .skills {
+      background: #101020;
+    }
+
+    .skill-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .skill {
+      background: var(--card);
+      border: 1px solid #292943;
+      padding: 18px 30px;
+      border-radius: 10px;
+      color: var(--primary);
+      transition: .3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid #292943;
+      padding: 30px;
+      border-radius: 12px;
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+    }
+
+    .project-card h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--text);
+    }
+
+    .contact {
+      background: #101020;
+      text-align: center;
+    }
+
+    .contact p {
+      color: var(--text);
+      margin-bottom: 25px;
+    }
+
+    .contact a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--text);
+      border-top: 1px solid #292943;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 18px 6%;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #171729;
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      section {
+        padding: 85px 6%;
+      }
+
+      .hero h2 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">MPSA.</div>
+
+    <nav id="navbar">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </header>
+
+  <!-- Home -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="intro">Hello, I'm</div>
+
+      <h1>Moe Pwint <span>Su Aung</span></h1>
+
+      <h2>Web Developer</h2>
+
+      <p>
+        I create modern, responsive and user-friendly websites.
+        Welcome to my personal portfolio where you can explore
+        my skills, projects and creativity.
+      </p>
+
+      <a href="#contact" class="btn">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-content">
+      <p>
+        I'm Moe Pwint Su Aung, a passionate Web Developer
+        who enjoys creating beautiful and functional websites.
+        I love learning new technologies, solving problems
+        and turning creative ideas into digital experiences.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills" id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skill-list">
+      <div class="skill">HTML5</div>
+      <div class="skill">CSS3</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Responsive Design</div>
+      <div class="skill">Bootstrap</div>
+      <div class="skill">UI / UX Design</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="projects-container">
+
+      <div class="project-card">
+        <h3>Personal Portfolio</h3>
+        <p>
+          A responsive personal portfolio website
+          showcasing my profile, skills and work.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h3>Landing Page</h3>
+        <p>
+          A modern landing page with a clean layout
+          and user-friendly design.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h3>Web Design</h3>
+        <p>
+          A creative website design focused on
+          simplicity and user experience.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <p>
+      Have a project or an idea? Let's work together!
+    </p>
+
+    <!-- Replace with your real email -->
+    <a href="mailto:your-email@example.com" class="btn">
+      Say Hello
+    </a>
+  </section>
+
+  <footer>
+    <p>
+      © 2026 Moe Pwint Su Aung. All Rights Reserved.
+    </p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navbar")
+        .classList.toggle("active");
+    }
+
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navbar")
+          .classList.remove("active");
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wellness</title>
+  <meta name="theme-color" content="#0e6e7e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <header class="top">
+    <p class="hello" id="hello">မင်္ဂလာပါ</p>
+    <!-- ↓ ကိုယ့်နာမည် ပြောင်းပါ -->
+    <h1>Your Name ရဲ့ Wellness</h1>
+  </header>
+
+  <main>
+    <ul class="grid" id="grid" aria-label="Mini apps"></ul>
+
+    <section class="empty" id="empty" hidden>
+      <p>Mini app မရှိသေးဘူး။</p>
+      <p><code>apps/</code> ထဲမှာ folder တစ်ခု ဆောက်ပြီး <code>apps.json</code> မှာ တစ်ကြောင်း ထည့်ပါ။</p>
+    </section>
+
+    <p class="error" id="error" hidden></p>
+  </main>
+
+  <script src="launcher.js"></script>
+</body>
+</html>
